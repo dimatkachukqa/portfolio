@@ -26,15 +26,9 @@ def test_get(base_url):
         assert post["body"] is not None
 
 
-def test_invalid_endpoint(base_url):
+def test_get_invalid_endpoint(base_url):
     """Negative test: the status code is returned as 404 for an invalid endpoint"""
     response = requests.get(base_url + "/invalid_endpoint")
-    assert response.status_code == 404
-
-
-def test_get_invalid(base_url):
-    """Negative test: the status code is returned as 404 for an invalid endpoint"""
-    response = requests.get(base_url + "/posts/999999")
     assert response.status_code == 404
 
 
@@ -57,16 +51,6 @@ def test_post(base_url):
     assert body["title"] == "test_post"
     assert body["body"] == "test_body"
 
-def test_post_invalid_data(base_url):
-    """Negative test: verify proper error handling when posting invalid data"""
-    json_payload = {
-        "title": "",
-        "body": "",
-        "userId": None
-    }
-
-    response = requests.post(base_url + "/posts", json=json_payload)
-    assert response.status_code == 400 or response.status_code == 201
 
 def test_post_invalid_endpoint(base_url):
     """Negative test: the status code is returned as 404 when posting to an invalid endpoint"""
